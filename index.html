@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Proyectos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Sistema de Gestión de Proyectos</div>
+        <div class="user-info">Admin</div>
+    </header>
+
+    <main>
+        <div class="title-section">
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-description">Bienvenido al sistema de gestión de proyectos.</p>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="content-section active">
+            <h2>Administración de Proyectos</h2>
+            <div class="dashboard-cards">
+                <div class="dashboard-card crear-proyecto" id="btn-crear-proyecto">
+                    <h3>Crear Nuevo Proyecto</h3>
+                    <p>+</p>
+                </div>
+                <div class="dashboard-card" id="btn-ver-proyectos">
+                    <h3>Ver Proyectos</h3>
+                    <p id="contador-proyectos">0</p>
+                </div>
+                <div class="dashboard-card" id="btn-crear-participante">
+                    <h3>Crear Participante</h3>
+                    <p>+</p>
+                </div>
+                <div class="dashboard-card" id="btn-ver-participantes">
+                    <h3>Ver Participantes</h3>
+                    <p id="contador-participantes">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crear Proyecto -->
+        <div id="crear-proyecto" class="content-section">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                <button class="btn btn-primary" id="btn-volver-dashboard-crear-proyecto">Volver al Dashboard</button>
+            </div>
+            <form id="proyecto-form">
+                <div class="form-group">
+                    <label for="id_proyecto">ID Proyecto</label>
+                    <input type="text" id="id_proyecto" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="nombre_proyecto">Nombre</label>
+                    <input type="text" id="nombre_proyecto" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="descripcion_proyecto">Descripción</label>
+                    <textarea id="descripcion_proyecto" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="fecha_inicio">Fecha inicio</label>
+                    <input type="date" id="fecha_inicio" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="fecha_final">Fecha final</label>
+                    <input type="date" id="fecha_final" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="valor_proyecto">Valor</label>
+                    <input type="number" id="valor_proyecto" class="form-control" required>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-danger" id="btn-cancelar-proyecto">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Proyecto</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Listar Proyectos -->
+        <div id="listar-proyectos" class="content-section">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                <button class="btn btn-primary" id="btn-volver-dashboard">Volver al Dashboard</button>
+            </div>
+            <div class="table-container">
+                <table id="proyectos-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Final</th>
+                            <th>Valor</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Buscar Proyecto -->
+        <div id="buscar-proyecto" class="content-section">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                <button class="btn btn-primary" id="btn-volver-dashboard-buscar">Volver al Dashboard</button>
+            </div>
+            <div class="form-container">
+                <h2>Buscar Proyecto</h2>
+                <div class="form-group">
+                    <label for="busqueda-proyecto">Buscar por ID o Nombre</label>
+                    <input type="text" id="busqueda-proyecto" class="form-control" placeholder="Ingrese ID o nombre del proyecto">
+                </div>
+                <button class="btn btn-primary" id="btn-buscar-proyecto">Buscar</button>
+            </div>
+            <div class="table-container" style="margin-top: 20px;">
+                <table id="resultados-busqueda">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Final</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Crear Participante -->
+        <div id="crear-participante" class="content-section">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                <button class="btn btn-primary" id="btn-volver-dashboard-crear-part">Volver al Dashboard</button>
+            </div>
+            <form id="participante-form">
+                <div class="form-group">
+                    <label for="id_participante">Identificación</label>
+                    <input type="text" id="id_participante" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="nombres_participante">Nombres</label>
+                    <input type="text" id="nombres_participante" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="apellidos_participante">Apellidos</label>
+                    <input type="text" id="apellidos_participante" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email_participante">Email</label>
+                    <input type="email" id="email_participante" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="celular_participante">Celular</label>
+                    <input type="tel" id="celular_participante" class="form-control" required>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-danger" id="btn-cancelar-participante">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Participante</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Listar Participantes -->
+        <div id="listar-participantes" class="content-section">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                <button class="btn btn-primary" id="btn-volver-dashboard-participantes">Volver al Dashboard</button>
+            </div>
+            <div class="table-container">
+                <table id="participantes-table">
+                    <thead>
+                        <tr>
+                            <th>Identificación</th>
+                            <th>Nombres</th>
+                            <th>Apellidos</th>
+                            <th>Email</th>
+                            <th>Celular</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Asignación de Proyectos -->
+        <div id="asignacion-proyectos" class="content-section">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                <button class="btn btn-primary" id="btn-volver-dashboard-asignacion">Volver al Dashboard</button>
+            </div>
+            <div class="form-container">
+                <h2>Asignar Proyecto a Participante</h2>
+                <div class="form-group">
+                    <label for="select-proyecto">Proyecto</label>
+                    <select id="select-proyecto" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                    <label for="select-participante">Participante</label>
+                    <select id="select-participante" class="form-control"></select>
+                </div>
+                <button class="btn btn-primary" id="btn-asignar">Asignar</button>
+            </div>
+            <div class="table-container" style="margin-top: 20px;">
+                <h2>Asignaciones Actuales</h2>
+                <table id="asignaciones-table">
+                    <thead>
+                        <tr>
+                            <th>Proyecto</th>
+                            <th>Participante</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="sidebar">
+        <ul>
+            <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+            <li><a href="#" class="nav-link" data-section="crear-proyecto">Crear proyecto</a></li>
+            <li><a href="#" class="nav-link" data-section="listar-proyectos">Listado de proyectos</a></li>
+            <li><a href="#" class="nav-link" data-section="buscar-proyecto">Buscar proyecto</a></li>
+            <li><a href="#" class="nav-link" data-section="crear-participante">Participantes</a></li>
+            <li><a href="#" class="nav-link" data-section="asignacion-proyectos">Asignación de proyectos</a></li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Sistema de Gestión de Proyectos</p>
+    </footer>
+
+    <script>
+        let proyectos = [];
+        let participantes = [];
+        let asignaciones = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarDatos();
+            actualizarContadores();
+            configurarEventos();
+        });
+
+        function configurarEventos() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                    this.classList.add('active');
+                    const sectionId = this.getAttribute('data-section');
+                    cambiarSeccion(sectionId);
+                });
+            });
+
+            document.getElementById('btn-crear-proyecto').addEventListener('click', function() {
+                cambiarSeccion('crear-proyecto');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="crear-proyecto"]').classList.add('active');
+            });
+
+            document.getElementById('btn-ver-proyectos').addEventListener('click', function() {
+                cambiarSeccion('listar-proyectos');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="listar-proyectos"]').classList.add('active');
+            });
+
+            document.getElementById('btn-crear-participante').addEventListener('click', function() {
+                cambiarSeccion('crear-participante');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="crear-participante"]').classList.add('active');
+            });
+
+            document.getElementById('btn-ver-participantes').addEventListener('click', function() {
+                cambiarSeccion('listar-participantes');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="listar-participantes"]').classList.add('active');
+            });
+
+            document.getElementById('btn-volver-dashboard').addEventListener('click', function() {
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+            });
+
+            document.getElementById('btn-volver-dashboard-crear-proyecto').addEventListener('click', function() {
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+            });
+
+            document.getElementById('btn-volver-dashboard-buscar').addEventListener('click', function() {
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+            });
+
+            document.getElementById('btn-volver-dashboard-crear-part').addEventListener('click', function() {
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+            });
+
+            document.getElementById('btn-volver-dashboard-participantes').addEventListener('click', function() {
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+            });
+
+            document.getElementById('btn-volver-dashboard-asignacion').addEventListener('click', function() {
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+            });
+
+            document.getElementById('btn-cancelar-proyecto').addEventListener('click', function() {
+                document.getElementById('proyecto-form').reset();
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+            });
+
+            document.getElementById('btn-cancelar-participante').addEventListener('click', function() {
+                document.getElementById('participante-form').reset();
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+            });
+
+            document.getElementById('proyecto-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const proyecto = {
+                    id: document.getElementById('id_proyecto').value,
+                    nombre: document.getElementById('nombre_proyecto').value,
+                    descripcion: document.getElementById('descripcion_proyecto').value,
+                    fechaInicio: document.getElementById('fecha_inicio').value,
+                    fechaFinal: document.getElementById('fecha_final').value,
+                    valor: parseFloat(document.getElementById('valor_proyecto').value)
+                };
+                
+                if (proyectos.some(p => p.id === proyecto.id)) {
+                    alert('Ya existe un proyecto con ese ID');
+                    return;
+                }
+                
+                proyectos.push(proyecto);
+                guardarDatos();
+                this.reset();
+                alert('Proyecto guardado con éxito');
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+                actualizarContadores();
+            });
+
+            document.getElementById('participante-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const participante = {
+                    id: document.getElementById('id_participante').value,
+                    nombres: document.getElementById('nombres_participante').value,
+                    apellidos: document.getElementById('apellidos_participante').value,
+                    email: document.getElementById('email_participante').value,
+                    celular: document.getElementById('celular_participante').value
+                };
+                
+                if (participantes.some(p => p.id === participante.id)) {
+                    alert('Ya existe un participante con esa identificación');
+                    return;
+                }
+                
+                participantes.push(participante);
+                guardarDatos();
+                this.reset();
+                alert('Participante guardado con éxito');
+                cambiarSeccion('dashboard');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+                actualizarContadores();
+            });
+
+            document.getElementById('btn-asignar').addEventListener('click', function() {
+                const proyectoId = document.getElementById('select-proyecto').value;
+                const participanteId = document.getElementById('select-participante').value;
+
+                if (!proyectoId || !participanteId) {
+                    alert('Por favor seleccione un proyecto y un participante');
+                    return;
+                }
+
+                const asignacion = {
+                    id: generarId(),
+                    proyectoId: proyectoId,
+                    participanteId: participanteId
+                };
+
+                asignaciones.push(asignacion);
+                guardarDatos();
+                cargarTablaAsignaciones();
+                alert('Asignación creada con éxito');
+            });
+
+            document.getElementById('btn-buscar-proyecto').addEventListener('click', function() {
+                const busqueda = document.getElementById('busqueda-proyecto').value.toLowerCase();
+                const resultados = proyectos.filter(p => 
+                    p.id.toLowerCase().includes(busqueda) || 
+                    p.nombre.toLowerCase().includes(busqueda)
+                );
+
+                const tbody = document.querySelector('#resultados-busqueda tbody');
+                tbody.innerHTML = '';
+                
+                if (resultados.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No se encontraron resultados</td></tr>';
+                    return;
+                }
+                
+                resultados.forEach(proyecto => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${proyecto.id}</td>
+                        <td>${proyecto.nombre}</td>
+                        <td>${proyecto.descripcion}</td>
+                        <td>${formatearFecha(proyecto.fechaInicio)}</td>
+                        <td>${formatearFecha(proyecto.fechaFinal)}</td>
+                        <td>${formatearMoneda(proyecto.valor)}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            });
+        }
+
+        function cambiarSeccion(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            const titulos = {
+                'dashboard': { title: 'Dashboard', description: 'Bienvenido al sistema de gestión de proyectos.' },
+                'crear-proyecto': { title: 'Crear Proyecto', description: 'Complete el formulario para crear un nuevo proyecto.' },
+                'listar-proyectos': { title: 'Listado de Proyectos', description: 'Visualice todos los proyectos registrados en el sistema.' },
+                'buscar-proyecto': { title: 'Buscar Proyecto', description: 'Busque proyectos por ID o nombre.' },
+                'crear-participante': { title: 'Crear Participante', description: 'Complete el formulario para crear un nuevo participante.' },
+                'listar-participantes': { title: 'Listado de Participantes', description: 'Visualice todos los participantes registrados en el sistema.' },
+                'asignacion-proyectos': { title: 'Asignación de Proyectos', description: 'Asigne proyectos a participantes.' }
+            };
+            
+            document.getElementById('page-title').textContent = titulos[sectionId].title;
+            document.getElementById('page-description').textContent = titulos[sectionId].description;
+            
+            if (sectionId === 'listar-proyectos') {
+                cargarTablaProyectos();
+            } else if (sectionId === 'listar-participantes') {
+                cargarTablaParticipantes();
+            } else if (sectionId === 'asignacion-proyectos') {
+                cargarSelectsAsignacion();
+                cargarTablaAsignaciones();
+            }
+        }
+
+        function cargarTablaProyectos() {
+            const tbody = document.querySelector('#proyectos-table tbody');
+            tbody.innerHTML = '';
+            
+            if (proyectos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No hay proyectos registrados</td></tr>';
+                return;
+            }
+            
+            proyectos.forEach(proyecto => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${proyecto.id}</td>
+                    <td>${proyecto.nombre}</td>
+                    <td>${proyecto.descripcion}</td>
+                    <td>${formatearFecha(proyecto.fechaInicio)}</td>
+                    <td>${formatearFecha(proyecto.fechaFinal)}</td>
+                    <td>${formatearMoneda(proyecto.valor)}</td>
+                    <td class="action-btns">
+                        <button class="btn btn-sm btn-danger" onclick="eliminarProyecto('${proyecto.id}')">Eliminar</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function cargarTablaParticipantes() {
+            const tbody = document.querySelector('#participantes-table tbody');
+            tbody.innerHTML = '';
+            
+            if (participantes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No hay participantes registrados</td></tr>';
+                return;
+            }
+            
+            participantes.forEach(participante => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${participante.id}</td>
+                    <td>${participante.nombres}</td>
+                    <td>${participante.apellidos}</td>
+                    <td>${participante.email}</td>
+                    <td>${participante.celular}</td>
+                    <td class="action-btns">
+                        <button class="btn btn-sm btn-danger" onclick="eliminarParticipante('${participante.id}')">Eliminar</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function cargarSelectsAsignacion() {
+            const selectProyecto = document.getElementById('select-proyecto');
+            const selectParticipante = document.getElementById('select-participante');
+            
+            selectProyecto.innerHTML = '<option value="">Seleccione un proyecto</option>';
+            selectParticipante.innerHTML = '<option value="">Seleccione un participante</option>';
+            
+            proyectos.forEach(proyecto => {
+                const option = document.createElement('option');
+                option.value = proyecto.id;
+                option.textContent = `${proyecto.id} - ${proyecto.nombre}`;
+                selectProyecto.appendChild(option);
+            });
+            
+            participantes.forEach(participante => {
+                const option = document.createElement('option');
+                option.value = participante.id;
+                option.textContent = `${participante.nombres} ${participante.apellidos}`;
+                selectParticipante.appendChild(option);
+            });
+        }
+
+        function cargarTablaAsignaciones() {
+            const tbody = document.querySelector('#asignaciones-table tbody');
+            tbody.innerHTML = '';
+            
+            if (asignaciones.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align: center;">No hay asignaciones registradas</td></tr>';
+                return;
+            }
+            
+            asignaciones.forEach(asignacion => {
+                const proyecto = proyectos.find(p => p.id === asignacion.proyectoId);
+                const participante = participantes.find(p => p.id === asignacion.participanteId);
+                
+                if (proyecto && participante) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${proyecto.nombre}</td>
+                        <td>${participante.nombres} ${participante.apellidos}</td>
+                        <td class="action-btns">
+                            <button class="btn btn-sm btn-danger" onclick="eliminarAsignacion('${asignacion.id}')">Eliminar</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                }
+            });
+        }
+
+        function eliminarProyecto(id) {
+            if (confirm('¿Está seguro de eliminar este proyecto?')) {
+                proyectos = proyectos.filter(p => p.id !== id);
+                guardarDatos();
+                cargarTablaProyectos();
+                actualizarContadores();
+                alert('Proyecto eliminado con éxito');
+            }
+        }
+
+        function eliminarParticipante(id) {
+            if (confirm('¿Está seguro de eliminar este participante?')) {
+                participantes = participantes.filter(p => p.id !== id);
+                guardarDatos();
+                cargarTablaParticipantes();
+                actualizarContadores();
+                alert('Participante eliminado con éxito');
+            }
+        }
+
+        function eliminarAsignacion(id) {
+            if (confirm('¿Está seguro de eliminar esta asignación?')) {
+                asignaciones = asignaciones.filter(a => a.id !== id);
+                guardarDatos();
+                cargarTablaAsignaciones();
+                alert('Asignación eliminada con éxito');
+            }
+        }
+
+        function formatearFecha(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString();
+        }
+
+        function formatearMoneda(value) {
+            if (!value) return '$0';
+            return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(value);
+        }
+
+        function generarId() {
+            return Math.random().toString(36).substr(2, 9);
+        }
+
+        function guardarDatos() {
+            localStorage.setItem('proyectos', JSON.stringify(proyectos));
+            localStorage.setItem('participantes', JSON.stringify(participantes));
+            localStorage.setItem('asignaciones', JSON.stringify(asignaciones));
+        }
+
+        function cargarDatos() {
+            const proyectosGuardados = localStorage.getItem('proyectos');
+            const participantesGuardados = localStorage.getItem('participantes');
+            const asignacionesGuardadas = localStorage.getItem('asignaciones');
+            
+            if (proyectosGuardados) proyectos = JSON.parse(proyectosGuardados);
+            if (participantesGuardados) participantes = JSON.parse(participantesGuardados);
+            if (asignacionesGuardadas) asignaciones = JSON.parse(asignacionesGuardadas);
+        }
+
+        function actualizarContadores() {
+            document.getElementById('contador-proyectos').textContent = proyectos.length;
+            document.getElementById('contador-participantes').textContent = participantes.length;
+        }
+
+        window.eliminarProyecto = eliminarProyecto;
+        window.eliminarParticipante = eliminarParticipante;
+        window.eliminarAsignacion = eliminarAsignacion;
+    </script>
+</body>
+</html>
